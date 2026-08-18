@@ -1,3 +1,5 @@
+
+
 > New solution: https://github.com/yiplee/sqlc-dynamic-query-example
 
 # sqlc: A simple dynamic query builder for [kyleconroy/sqlc](https://github.com/kyleconroy/sqlc)
@@ -39,6 +41,7 @@ func Example_build() {
     authors, err := query.ListAuthors(sqlc.Build(ctx, func(b *sqlc.Builder) {
         b.Where("age > $1", 10)
         b.Where("name = $2", "foo")
+        b.In("id", 1, 2, 3)
         b.Order("age,name DESC")
         b.Limit(10)
     }))
